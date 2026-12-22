@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐍 Snake Evolution
+# 🐍 SNAKE
 
 **Le Snake classique, revisité en C avec SDL2, propulsé par une liste doublement chaînée.**
 
