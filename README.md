@@ -1,64 +1,94 @@
-# Snake — C, liste chainee, SDL2, gnuplot et Matplotlib
+🐍 Snake Evolution
 
-Le jeu tourne dans une vraie fenetre SDL2. Son architecture separe l'interface, les regles du jeu et les donnees de la liste chainee.
+Le Snake classique, revisité en C avec SDL2, propulsé par une liste doublement chaînée.
 
-## Architecture du projet
+Fonctionnalités • Installation • Commandes • Liste chaînée • Équipe
 
-```text
-src/
-  include/        tous les fichiers d'en-tete .h
-    config.h      dimensions du plateau et durees
-    game.h        etat du jeu et actions
-    renderer.h    interface de dessin SDL2
-    reports.h     interface des graphiques et scores
-    snake_list.h  structure et operations de la liste chainee
-  main.c          fenetre SDL2, clavier et boucle principale
-  game.c          deplacements, collisions, nourriture, pieges et boosts
-  renderer_sdl.c  plateau, menus, serpent et animations dessines
-  snake_list.c    ajout/retrait des maillons et recherche de collision
-  reports.c       historique, gnuplot et lancement du rapport Matplotlib
-  audio_sdl.c     musique et effets sonores SDL2
-```
+🎯 À propos
 
-## Lancer dans VS Code sur Mac M2
+Snake Evolution est un jeu de bureau développé en équipe à l'ENSA Oujda (Génie Informatique). Son objectif : mettre en pratique les structures de données, la gestion de la mémoire et la programmation modulaire dans un projet concret et jouable.
 
-Prerequis : Xcode Command Line Tools, SDL2, gnuplot et Python 3.
+✨ Fonctionnalités
+	
+🖥️ Affichage	Fenêtre SDL2, plein écran ou fenêtré
+🔗 Visualisation	Panneau « Linked List » en direct : longueur, coordonnées, tête, queue
+🌀 Bords traversables	Le serpent réapparaît de l'autre côté
+🍎 Pomme dorée	30 points, disponible 7 secondes
+⚠️ Pièges	Actifs 10 secondes, les toucher termine la partie
+⚡ Boost	Accélère le serpent pendant 6 secondes
+🎨 Couleurs	Évoluent tous les 100 points, palettes premium avec halo
+🎵 Audio	Chiptune, Arcade, Taarida 55 et effets sonores
+📊 Statistiques	Record, historique, graphiques gnuplot et Matplotlib
+🚀 Installation
+1. Cloner le projet
+bash
+git clone https://github.com/Hibaouadih/snake-evolution.git
+cd snake-evolution
+2. Compiler et lancer
+Windows (terminal MSYS2 UCRT64)
+bash
+pacman -S make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2
+make
+./snake.exe
+macOS
+Linux (Debian / Ubuntu)
+🎮 Commandes
+Touche	Action
+Flèches / WASD / ZQSD	Diriger le serpent
+Espace	Commencer ou rejouer
+P	Pause / reprise
+1 à 4 (menu)	Choisir la couleur
+N	Choisir la musique (← → puis Entrée)
+M	Activer / couper le son
+M (écran de fin)	Rapport Matplotlib
+G	Graphique gnuplot
+F11	Plein écran / fenêtre
+Échap	Quitter
+🔗 Au cœur du jeu : la liste chaînée
 
-```sh
-xcode-select --install
-brew install sdl2 gnuplot python
-```
+Chaque segment du serpent est un maillon qui contient sa position et deux pointeurs, prev et next.
 
-Ouvrez le dossier dans VS Code puis choisissez **Terminal > Run Task... > Lancer Snake**. Cela compile tous les fichiers `src/*.c` avec les en-tetes `src/include/*.h`, puis ouvre le jeu.
+Tête (x, y)
+Segment (x, y)
+Segment (x, y)
+Queue (x, y)
+Action du jeu	Opération sur la liste
+Avancer	Ajout en tête, retrait en queue
+Manger	Ajout en tête, la queue est conservée
+Détecter une collision	Parcours de la liste
+Recommencer	Libération de tous les maillons
+🗂️ Architecture
+text
+.
+├── assets/                   ressources audio
+├── src/
+│   ├── main.c                fenêtre, clavier, boucle principale
+│   ├── game.c                déplacements, collisions, bonus et pièges
+│   ├── renderer_sdl.c        plateau, menus et animations
+│   ├── snake_list.c          liste chaînée du serpent
+│   ├── reports.c             historique et graphiques
+│   ├── audio_sdl.c           musique et effets sonores
+│   └── include/              uniquement les en-têtes
+│       ├── audio.h
+│       ├── config.h
+│       ├── game.h
+│       ├── renderer.h
+│       ├── reports.h
+│       └── snake_list.h
+├── matplotlib_report.py      rapport des scores
+├── requirements.txt
+└── Makefile
+📊 Rapport des scores (facultatif)
 
-Depuis le Terminal, vous pouvez aussi lancer `make` pour compiler, puis `make run` pour démarrer le jeu. `make clean` supprime l'executable.
+Nécessite Python 3 et Matplotlib. Après avoir joué quelques parties (macOS / Linux) :
 
-Compilation manuelle depuis la racine du projet :
+bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python matplotlib_report.py
 
-```sh
-cc -std=c11 -D_DEFAULT_SOURCE -O2 -Wall -Wextra -Isrc/include src/*.c -o snake $(sdl2-config --cflags --libs) -lm
-./snake
-```
+Le graphique est enregistré dans snake_report.png. Le graphique de la touche G nécessite en plus gnuplot.
 
-La musique Chiptune/Arcade et les effets de nourriture, bonus, palier et fin de partie sont generes en C avec SDL2. La piste Taarida 55 est fournie sous forme WAV dans `assets/`.
+👥 Équipe
 
-## Matplotlib
-
-Dans VS Code, choisissez une fois **Terminal > Run Task... > Installer Matplotlib**. Le rapport s'ouvre avec **M** sur l'ecran de fin. **G** ouvre le graphique gnuplot.
-
-## Commandes et mecanismes
-
-- Fleches, WASD ou ZQSD : diriger le serpent.
-- Espace : commencer ou rejouer; P : pause / reprise; M : musique; Echap : quitter.
-- Dans le menu, 1-4 choisit une couleur de base. Les couleurs premium brillantes se debloquent a 100 points.
-- Dans le menu ou pendant la partie, N ouvre le choix de musique : Chiptune, Arcade ou l'instrumental chaabi Taarida 55. Les fleches gauche/droite changent de piste et Entree confirme; M active/coupe le son.
-- Le jeu demarre en plein ecran; F11 bascule entre plein ecran et fenetre.
-- Sous le plateau, le panneau « Linked List » visualise la liste doublement chainee avec sa longueur, les coordonnées, la tête et la queue.
-- Le booster est maintenant un orbe électrique animé. La piste Taarida 55 est une composition synthétique originale avec une percussion inspirée de la taarija.
-- Les bords se traversent : le serpent reapparait de l'autre cote.
-- La pomme doree vaut 30 points et reste 7 secondes.
-- Les pieges rouges durent 10 secondes; les toucher termine la partie.
-- Le boost bleu reste 4 secondes; le ramasser accelere le serpent pendant 6 secondes.
-- La couleur du serpent evolue tous les 100 points; les palettes premium ont un halo anime.
-
-Le record est sauvegarde dans `snake_record.txt` et l'historique dans `snake_history.csv`.
+Projet réalisé à quatre, dont Hiba Ouadih.
