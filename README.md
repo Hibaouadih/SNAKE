@@ -17,7 +17,7 @@
 
 ## 🎯 À propos
 
-Snake Evolution est un jeu de bureau développé en équipe à l'**ENSA Oujda** (Génie Informatique). Son objectif : mettre en pratique les **structures de données**, la **gestion de la mémoire** et la **programmation modulaire** dans un projet concret et jouable.
+SNAKE est un jeu de bureau développé en équipe à l'**ENSA Oujda** (Génie Informatique). Son objectif : mettre en pratique les **structures de données**, la **gestion de la mémoire** et la **programmation modulaire** dans un projet concret et jouable.
 
 ## ✨ Fonctionnalités
 
@@ -38,8 +38,8 @@ Snake Evolution est un jeu de bureau développé en équipe à l'**ENSA Oujda** 
 ### 1. Cloner le projet
 
 ```bash
-git clone https://github.com/Hibaouadih/snake-evolution.git
-cd snake-evolution
+git clone https://github.com/Hibaouadih/SNAKE.git
+cd SNAKE
 ```
 
 ### 2. Compiler et lancer
