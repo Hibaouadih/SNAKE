@@ -2,8 +2,6 @@
 
 Le Snake classique, revisité en C avec SDL2, propulsé par une liste doublement chaînée.
 
-Fonctionnalités • Installation • Commandes • Liste chaînée • Équipe
-
 🎯 À propos
 
 Snake Evolution est un jeu de bureau développé en équipe à l'ENSA Oujda (Génie Informatique). Son objectif : mettre en pratique les structures de données, la gestion de la mémoire et la programmation modulaire dans un projet concret et jouable.
